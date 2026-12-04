@@ -142,6 +142,33 @@ a.card:active, .card a.go:active { transform: scale(.985); }
 .opt .big { font-family: var(--font-num); font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -.03em; background: linear-gradient(95deg, #2f8cff, #9b4dff); -webkit-background-clip: text; background-clip: text; color: transparent; padding: .06em 0; }
 .opt .big small { font-family: var(--font-body); font-size: 15px; font-weight: 700; color: var(--gold); -webkit-text-fill-color: var(--gold); margin-left: 8px; letter-spacing: 0; }
 
+/* 주관식 정답 작성 가이드 card */
+.ans .tile { background: var(--crimson-soft); border-color: #f2c4c6; color: var(--crimson); font-family: var(--font-num); font-weight: 800; font-size: 13px; line-height: 1.15; text-align: center; letter-spacing: .04em; }
+.ans .intro { font-size: 14.5px; color: var(--muted); }
+.rules { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.rule { display: grid; gap: 10px; padding: 14px; border-radius: 16px; background: #fbf8f1; border: 1px solid var(--line); }
+.rule-head { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; }
+.rule-no { font-family: var(--font-num); font-weight: 800; font-size: 11.5px; letter-spacing: .06em; color: #fff; background: var(--crimson); padding: 4px 10px; border-radius: 999px; white-space: nowrap; margin-top: 1px; }
+.rule-head p { font-size: 15px; font-weight: 700; line-height: 1.5; }
+.rule-head .tag { color: var(--muted); font-weight: 500; font-size: 13px; }
+.rule-head em { font-style: normal; color: var(--crimson); }
+.rule-head .marks { display: block; margin-top: 2px; font-size: 13.5px; color: #1f4fbf; }
+.q { font-size: 13.5px; padding: 9px 12px; border-radius: 10px; background: #fff; border: 1px dashed var(--line); line-height: 1.55; }
+.ex { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.5; }
+.ex li { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: start; padding: 8px 10px; border-radius: 10px; }
+.ex .ok { background: #eaf2ff; }
+.ex .no { background: var(--crimson-soft); }
+.ex b { font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; color: #fff; white-space: nowrap; margin-top: 1px; }
+.ex .ok b { background: #1f4fbf; }
+.ex .no b { background: var(--crimson); }
+.ex code { font-family: var(--font-body); font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+.ex small { display: block; font-size: 12.5px; color: var(--crimson-deep); }
+.more summary { cursor: pointer; list-style: none; display: flex; justify-content: center; align-items: center; gap: 8px; padding: 13px 16px; border-radius: 14px; background: var(--ink); color: #fff; font-weight: 700; font-size: 15px; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::after { content: "＋"; font-family: var(--font-num); color: var(--gold); }
+.more[open] summary::after { content: "－"; }
+.more[open] summary { margin-bottom: 12px; }
+
 footer { background: var(--ink); color: #9d9ba8; }
 footer .wrap { padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 10px; justify-items: center; text-align: center; font-size: 13px; }
 footer img { width: 34px; height: 34px; border-radius: 6px; background: #fff; padding: 2px; }
@@ -257,6 +284,78 @@ html { scroll-behavior: smooth; }
         <div class="thumb"><img src="hub-thumb-edutest.jpg" alt="메타인지 에듀테스트 학생화면 소개 영상" width="854" height="480" loading="lazy"></div>
         <span class="kind video">VIDEO · YOUTUBE</span>
       </a>
+
+      <article class="card ans" id="g5-answer">
+        <div class="card-top" style="grid-template-columns: 64px 1fr">
+          <div class="tile" aria-hidden="true">EDU<br>TEST</div>
+          <div class="meta"><span class="no">05 · PLUS</span><h3>주관식 정답 작성 가이드</h3><p>메타인지 에듀테스트 주관식 답안 작성 규칙</p></div>
+        </div>
+        <p class="intro">EDUTEST 주관식 문제는 아래 7가지 규칙대로 작성해야 정답으로 인정됩니다. 시험 전에 꼭 확인해 주세요.</p>
+        <details class="more">
+          <summary>규칙 7가지 펼쳐 보기</summary>
+        <ol class="rules">
+          <li class="rule">
+            <div class="rule-head"><span class="rule-no">규칙 1</span><p><span class="tag">[영어]</span> 문장의 첫 글자는 <em>대문자</em>로 쓰세요.</p></div>
+            <ul class="ex">
+              <li class="ok"><b>정답</b><code>Stars shine at night.</code></li>
+              <li class="no"><b>오답</b><span><code>stars shine at night.</code><small>첫 글자 대문자 X</small></span></li>
+            </ul>
+          </li>
+          <li class="rule">
+            <div class="rule-head"><span class="rule-no">규칙 2</span><p><span class="tag">[영어]</span> 문장 작성 시 <em>문장 부호</em>와 <em>띄어쓰기</em>를 지켜 주세요.<span class="marks">마침표(.) 콤마(,) 물음표(?) 느낌표(!)</span></p></div>
+            <ul class="ex">
+              <li class="ok"><b>정답</b><code>Stars shine at night.</code></li>
+              <li class="no"><b>오답</b><span><code>Stars shine at night</code><small>마침표 없음</small></span></li>
+              <li class="no"><b>오답</b><span><code>Stars shine atnight.</code><small>띄어쓰기 오류</small></span></li>
+            </ul>
+          </li>
+          <li class="rule">
+            <div class="rule-head"><span class="rule-no">규칙 3</span><p><span class="tag">[영어]</span> 밑줄이 있는 경우, <em>밑줄에 들어갈 정답</em>만 쓰세요.</p></div>
+            <p class="q">이 셔츠는 저것보다 더 비싸다. (expensive)<br>→ This shirt is ________ that one.</p>
+            <ul class="ex">
+              <li class="ok"><b>정답</b><code>more expensive than</code></li>
+              <li class="no"><b>오답</b><span><code>This shirt is more expensive than that one.</code><small>전체 문장 작성</small></span></li>
+            </ul>
+          </li>
+          <li class="rule">
+            <div class="rule-head"><span class="rule-no">규칙 4</span><p><span class="tag">[우리말]</span> <em>우리말 정답</em>을 작성할 경우, [보기]에 제시된 그대로 작성하세요.</p></div>
+            <p class="q">[보기] 셀수없는명사, 셀수있는명사</p>
+            <ul class="ex">
+              <li class="ok"><b>정답</b><code>셀수없는명사, 셀수있는명사</code></li>
+              <li class="no"><b>오답</b><span><code>셀 수 있는 명사 , 셀 수 없는 명사</code><small>띄어쓰기 오류</small></span></li>
+            </ul>
+          </li>
+          <li class="rule">
+            <div class="rule-head"><span class="rule-no">규칙 5</span><p><span class="tag">[우리말, 영어]</span> 정답이 2개 이상인 경우, <em>콤마(,)와 스페이스</em>를 사용해서 <em>순서대로</em> 작성하세요.</p></div>
+            <ul class="ex">
+              <li class="ok"><b>정답</b><code>coming, making, seeing</code></li>
+              <li class="no"><b>오답</b><span><code>coming making seeing</code><small>콤마(,) 없음</small></span></li>
+              <li class="no"><b>오답</b><span><code>coming, seeing, making</code><small>정답 순서 불일치</small></span></li>
+              <li class="no"><b>오답</b><span><code>coming,seeing,making</code><small>콤마 뒤에 스페이스(빈칸) 없음</small></span></li>
+            </ul>
+          </li>
+          <li class="rule">
+            <div class="rule-head"><span class="rule-no">규칙 6</span><p><span class="tag">[영어]</span> 문제에 주어진 철자가 있는 경우 단어의 <em>첫 철자를 포함</em>하여 작성하세요.</p></div>
+            <p class="q">우리말 뜻에 맞게 다음 단어를 완성하시오.<br>매일: o________ (4단어)</p>
+            <ul class="ex">
+              <li class="ok"><b>정답</b><code>on a daily basis</code></li>
+              <li class="no"><b>오답</b><span><code>n a daily basis</code><small>주어진 철자 포함하지 않음</small></span></li>
+              <li class="no"><b>오답</b><span><code>On a daily basis</code><small>첫 글자를 대문자로 잘못 작성</small></span></li>
+            </ul>
+          </li>
+          <li class="rule">
+            <div class="rule-head"><span class="rule-no">규칙 7</span><p><span class="tag">[영어]</span> <em>&lt;조건&gt;</em>을 지켜서 정답을 작성하세요.</p></div>
+            <p class="q">많은 소년들이 운동장에 있었다. (boy / on / playground)<br>→ ________ the playground. (빈칸에 4단어로 작성)</p>
+            <ul class="ex">
+              <li class="ok"><b>정답</b><code>Many boys are on</code></li>
+              <li class="no"><b>오답</b><span><code>many boys are on</code><small>첫 글자를 대문자로 작성 안 함</small></span></li>
+              <li class="no"><b>오답</b><span><code>Many boys are on the playground.</code><small>4단어 조건 무시</small></span></li>
+            </ul>
+          </li>
+        </ol>
+        </details>
+        <span class="kind">CHECK LIST</span>
+      </article>
 
       <a class="card opt" id="g6" href="optimus.html">
         <div class="card-top">
